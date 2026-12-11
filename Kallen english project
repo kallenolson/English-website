@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackberry Market | A Place to Gather</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f7f5ef;
+      --purple: #493447;
+      --brown: #8a715e;
+      --light-brown: #e9e1d7;
+      --dark: #292526;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: var(--cream);
+    }
+
+    .logo {
+      color: var(--purple);
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--brown);
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      padding: 80px 10%;
+      background:
+        linear-gradient(rgba(25, 20, 25, .38), rgba(25, 20, 25, .38)),
+        url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85");
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 7vw, 78px);
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 510px;
+      font-size: 17px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 25px;
+      background: var(--cream);
+      color: var(--purple);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .intro-strip {
+      padding: 38px 20px;
+      background: var(--purple);
+      color: white;
+      text-align: center;
+    }
+
+    .intro-strip p {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+    }
+
+    .video-section {
+      padding: 75px 10%;
+      text-align: center;
+    }
+
+    .video-section h2 {
+      margin-bottom: 14px;
+      color: var(--purple);
+      font-size: 38px;
+    }
+
+    .video-section p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: #625b58;
+    }
+
+    .video-frame {
+      max-width: 900px;
+      margin: auto;
+      overflow: hidden;
+      background: #e9e1d7;
+      box-shadow: 0 8px 25px rgba(0,0,0,.12);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .experience {
+      padding: 85px 9%;
+      text-align: center;
+    }
+
+    .section-heading {
+      margin-bottom: 15px;
+      color: var(--purple);
+      font-size: 42px;
+    }
+
+    .section-intro {
+      max-width: 650px;
+      margin: 0 auto 45px;
+      color: #625b58;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      text-align: left;
+    }
+
+    .experience-card {
+      background: white;
+      padding-bottom: 25px;
+    }
+
+    .experience-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .experience-card h3 {
+      padding: 22px 22px 8px;
+      color: var(--purple);
+      font-size: 24px;
+    }
+
+    .experience-card p {
+      padding: 0 22px;
+      color: #625b58;
+      font-size: 14px;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--light-brown);
+    }
+
+    .feature img {
+      width: 100%;
+      height: 470px;
+      object-fit: cover;
+    }
+
+    .feature-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 65px 12%;
+    }
+
+    .feature-content h2 {
+      margin-bottom: 20px;
+      color: var(--purple);
+      font-size: 40px;
+    }
+
+    .feature-content p {
+      color: #554d49;
+    }
+
+    .about {
+      padding: 90px 10%;
+      text-align: center;
+    }
+
+    .about-intro {
+      max-width: 750px;
+      margin: 0 auto 25px;
+      color: #625b58;
+    }
+
+    .about-scroll {
+      max-width: 750px;
+      height: 270px;
+      margin: 25px auto 0;
+      padding: 25px 30px;
+      overflow-y: auto;
+      background: white;
+      border: 1px solid #ded6ce;
+      text-align: left;
+      color: #625b58;
+    }
+
+    .about-scroll p {
+      margin-bottom: 17px;
+    }
+
+    .about-scroll h3 {
+      margin: 20px 0 10px;
+      color: var(--purple);
+      font-size: 23px;
+    }
+
+    .quote {
+      padding: 75px 10%;
+      background: var(--purple);
+      color: white;
+      text-align: center;
+    }
+
+    .quote p {
+      max-width: 800px;
+      margin: auto;
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+    }
+
+    .gallery {
+      padding: 85px 8%;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .locations {
+      padding: 80px 10%;
+      background: var(--light-brown);
+      text-align: center;
+    }
+
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 900px;
+      margin: 35px auto 0;
+    }
+
+    .location-card {
+      padding: 22px;
+      background: var(--cream);
+    }
+
+    .location-card h3 {
+      margin-bottom: 8px;
+      color: var(--purple);
+      font-size: 22px;
+    }
+
+    .location-card p {
+      color: #625b58;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 35px 8%;
+      background: var(--purple);
+      color: white;
+      text-align: center;
+    }
+
+    footer .logo {
+      margin-bottom: 8px;
+      color: white;
+    }
+
+    footer p {
+      font-size: 13px;
+      opacity: .85;
+    }
+
+    @media (max-width: 750px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        min-height: 480px;
+        padding: 60px 8%;
+      }
+
+      .experience-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature {
+        grid-template-columns: 1fr;
+      }
+
+      .feature img {
+        height: 300px;
+      }
+
+      .locations-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        font-size: 34px;
+      }
+
+      .quote p {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Blackberry Market</div>
+    <ul>
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#experience">MENU</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#gallery">GALLERY</a></li>
+      <li><a href="#locations">LOCATIONS</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <h1>Good Food.<br>Good Company.</h1>
+      <p>
+        Stop in for coffee, grab something from the bakery, or meet up
+        with friends for lunch. There's plenty to enjoy at Blackberry Market.
+      </p>
+      <a class="hero-button" href="#experience">EXPLORE THE MARKET</a>
+    </div>
+  </header>
+
+  <div class="intro-strip">
+    <p>Thoughtful Food. Sacred Space.</p>
+  </div>
+
+  <!-- VIDEO SECTION -->
+  <section class="video-section">
+    <h2>Take a Look Inside</h2>
+    <p>
+      Get a quick look at Blackberry Market and some of the food and
+      atmosphere that make it a great place to visit.
+    </p>
+
+    <div class="video-frame">
+      <iframe
+        src="https://drive.google.com/file/d/1OJjHKtxVO95p1F4Ym_80ERSEx7_bZRlP/preview"
+        allow="autoplay"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section class="experience" id="experience">
+    <h2 class="section-heading">Something for Everyone</h2>
+    <p class="section-intro">
+      Whether you're stopping in for breakfast, grabbing lunch, or picking
+      up a treat, there's something good waiting for you.
+    </p>
+
+    <div class="experience-grid">
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Freshly baked bread">
+        <h3>Fresh from the Oven</h3>
+        <p>Pick up fresh bread, pastries, or something sweet to enjoy later.</p>
+      </div>
+
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Cup of coffee">
+        <h3>Coffee and More</h3>
+        <p>Grab a coffee or try one of the drinks on the menu while you take a break.</p>
+      </div>
+
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Fresh cafe meal">
+        <h3>Cafe Favorites</h3>
+        <p>Find something for breakfast, lunch, or whenever you're hungry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85" alt="Cozy cafe seating">
+    <div class="feature-content">
+      <h2>A Place to Take a Break</h2>
+      <p>
+        Need a place to catch up with friends or just get out of the house
+        for a little while? Stop by, find a seat, and enjoy something good
+        to eat. Blackberry Market is a spot where you can slow down and
+        spend some time.
+      </p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-heading">About Blackberry Market</h2>
+
+    <p class="about-intro">
+      Blackberry Market is a cafe and bakery where people can stop in
+      for good food, coffee, and a comfortable place to spend time.
+      Whether you're meeting someone, grabbing something to go, or
+      sitting down for a meal, it's a place worth checking out.
+    </p>
+
+    <div class="about-scroll">
+      <p>
+        Blackberry Market brings together a cafe, bakery, and gathering
+        place. It's somewhere people can come for breakfast, lunch, coffee,
+        or a baked treat. You don't need a special reason to visit. You can
+        stop in on your way to work, meet up with friends, or just take a
+        break during a busy day.
+      </p>
+
+      <p>
+        One of the best parts of a cafe is having different things to choose
+        from. Some people come in looking for a full meal, while others just
+        want a drink or something from the bakery. Having those choices
+        makes it easy for different people to find something they like.
+      </p>
+
+      <h3>More Than Just Food</h3>
+
+      <p>
+        A place like Blackberry Market is also about the experience. It's
+        somewhere to sit down, talk, catch up with people, or enjoy a little
+        time away from your normal routine. Whether you come by yourself
+        or with a group, there's a reason to stay for a while.
+      </p>
+
+      <p>
+        The bakery and cafe give visitors a chance to enjoy something fresh
+        while spending time in a welcoming setting. From a quick coffee
+        stop to a meal with friends, each visit can be a little different.
+      </p>
+
+      <h3>Stop By and See for Yourself</h3>
+
+      <p>
+        Blackberry Market has several locations around the western suburbs
+        of Chicago, making it a convenient stop for people in the area.
+        Each visit is a chance to try something new, find a favorite, or
+        enjoy a familiar place.
+      </p>
+
+      <p>
+        If you're looking for a cafe or bakery to visit, check out Blackberry
+        Market. Bring a friend, grab something to eat, or stop in for coffee.
+        There's always a good reason to take a break and enjoy the moment.
+      </p>
+    </div>
+  </section>
+
+  <section class="quote">
+    <p>“Good food, good coffee, and time well spent.”</p>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2 class="section-heading">A Look Around</h2>
+    <p class="section-intro">
+      A few things you might see when you stop by Blackberry Market.
+    </p>
+
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Fresh pastries">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Coffee being prepared">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=85" alt="Breakfast served at a table">
+    </div>
+  </section>
+
+  <section class="locations" id="locations">
+    <h2 class="section-heading">Find a Location</h2>
+    <p class="section-intro">
+      Find a Blackberry Market near you and stop in for a visit.
+    </p>
+
+    <div class="locations-grid">
+      <div class="location-card">
+        <h3>Glen Ellyn</h3>
+        <p>Glen Ellyn, Illinois</p>
+      </div>
+
+      <div class="location-card">
+        <h3>La Grange</h3>
+        <p>La Grange, Illinois</p>
+      </div>
+
+      <div class="location-card">
+        <h3>Naperville</h3>
+        <p>Naperville, Illinois</p>
+      </div>
+
+      <div class="location-card">
+        <h3>Oak Brook</h3>
+        <p>Oak Brook, Illinois</p>
+      </div>
+
+      <div class="location-card">
+        <h3>Oak Park</h3>
+        <p>Oak Park, Illinois</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">Blackberry Market</div>
+    <p>Good Food. Good Company.</p>
+    <p>&copy; 2026 Blackberry Market Website Project</p>
+  </footer>
+
+</body>
+</html>
